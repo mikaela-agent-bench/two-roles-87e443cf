@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operations Leadership — Two Roles at a Glance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FFFFFF; --paper-2:#F1F4F5; --card:#FFFFFF;
+    --ink:#201747; --ink-soft:#4A4566; --muted:#898B8E; --line:#D8D9DB;
+    --emerald:#3DD5AE; --emerald-deep:#12A98B;
+    --clay:#00A2E1; --clay-deep:#0A7FB4; --blue:#201747;
+    --shadow:0 1px 2px rgba(32,23,71,.05),0 10px 30px rgba(32,23,71,.08);
+    --display:'Space Grotesk',system-ui,sans-serif; --body:'Outfit',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--body);color:var(--ink);line-height:1.5;background:var(--paper);
+    background-image:
+      radial-gradient(55% 45% at 92% -8%, rgba(61,213,174,.18), transparent 60%),
+      radial-gradient(48% 42% at -6% 4%, rgba(0,162,225,.12), transparent 55%);
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  header{padding:54px 0 18px}
+  .eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--clay);margin-bottom:14px}
+  h1{font-family:var(--display);font-weight:600;line-height:1.03;
+    font-size:clamp(2.1rem,5vw,3.4rem);letter-spacing:-.018em;margin-bottom:16px}
+  h1 em{font-style:normal;color:var(--emerald)}
+  .mandate{font-size:clamp(1rem,2vw,1.18rem);color:var(--ink-soft);max-width:70ch;font-weight:400}
+  .mandate b{color:var(--ink);font-weight:600}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 24px;margin-top:22px;font-size:.8rem;color:var(--muted);
+    padding-top:18px;border-top:1px solid var(--line)}
+  .meta span b{color:var(--ink);font-weight:600}
+
+  /* dividing line strip */
+  .axis-strip{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;
+    background:var(--ink);color:#fff;border-radius:14px;padding:16px 22px;margin:30px 0 26px;
+    box-shadow:var(--shadow)}
+  .axis-strip .lbl{font-family:var(--display);font-weight:600;font-size:clamp(.95rem,2vw,1.15rem)}
+  .axis-strip .lbl.e{color:#8fe6d2}
+  .axis-strip .lbl.c{color:#9bd9f4}
+  .axis-strip .vs{font-size:1.3rem;color:rgba(255,255,255,.55);font-weight:400;line-height:1}
+
+  /* two role cards */
+  .grid{display:grid;grid-template-columns:1fr 56px 1fr;gap:0;align-items:stretch}
+  .role{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 26px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .role::before{content:"";position:absolute;top:0;left:0;right:0;height:5px}
+  .role.dir::before{background:var(--emerald)}
+  .role.head::before{background:var(--clay)}
+  .role .tag{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:8px}
+  .role.dir .tag{color:var(--emerald-deep)}
+  .role.head .tag{color:var(--clay-deep)}
+  .role h2{font-family:var(--display);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:600;line-height:1.08;margin-bottom:6px}
+  .role .who{font-size:.84rem;color:var(--muted);margin-bottom:16px}
+  .role .one{font-family:var(--display);font-weight:500;font-size:1.05rem;line-height:1.3;
+    padding:13px 15px;border-radius:11px;margin-bottom:18px}
+  .role.dir .one{background:rgba(61,213,174,.12);color:var(--emerald-deep)}
+  .role.head .one{background:rgba(0,162,225,.10);color:var(--clay-deep)}
+  .role .sub{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+    margin:0 0 9px}
+  .role ul{list-style:none;margin-bottom:18px}
+  .role li{font-size:.9rem;color:var(--ink-soft);padding-left:20px;position:relative;margin-bottom:7px;line-height:1.4}
+  .role.dir li::before{content:"▹";color:var(--emerald);position:absolute;left:0}
+  .role.head li::before{content:"▸";color:var(--clay);position:absolute;left:0}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px}
+  .chip{font-size:.74rem;font-weight:600;padding:5px 11px;border-radius:999px}
+  .role.dir .chip{background:rgba(61,213,174,.14);color:var(--emerald-deep);border:1px solid rgba(61,213,174,.32)}
+  .role.head .chip{background:rgba(0,162,225,.12);color:var(--clay-deep);border:1px solid rgba(0,162,225,.30)}
+  .role .foot{border-top:1px dashed var(--line);padding-top:12px;font-size:.84rem;color:var(--muted)}
+  .role .foot b{color:var(--ink);font-weight:600}
+
+  .vsmid{display:flex;align-items:center;justify-content:center}
+  .vsmid span{font-family:var(--display);font-weight:600;font-size:.85rem;color:var(--muted);
+    background:var(--paper);border:1px solid var(--line);border-radius:999px;width:46px;height:46px;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow)}
+
+  /* comparison table */
+  section{padding:34px 0}
+  .sec-title{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.8vw,1.7rem);margin-bottom:4px}
+  .sec-sub{color:var(--muted);font-size:.88rem;margin-bottom:20px}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow);font-size:.9rem}
+  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+  thead th{font-family:var(--display);font-weight:600;font-size:.82rem;background:var(--paper-2)}
+  thead th.dim{color:var(--muted);width:20%}
+  thead th.e{color:var(--emerald-deep)}
+  thead th.c{color:var(--clay-deep)}
+  td.dim{font-weight:600;color:var(--ink);width:20%}
+  td.e{color:var(--ink-soft)}
+  td.c{color:var(--ink-soft)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:rgba(241,244,245,.5)}
+
+  /* value banner */
+  .value{background:linear-gradient(120deg,var(--ink),#2c2363);color:#fff;border-radius:18px;
+    padding:30px 30px;box-shadow:var(--shadow);margin-top:8px}
+  .value .k{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#9bd9f4;margin-bottom:12px}
+  .value p{font-size:clamp(1.05rem,2.1vw,1.3rem);line-height:1.45;max-width:80ch;font-weight:300}
+  .value p b{font-weight:600;color:#8fe6d2}
+  .value .row{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(255,255,255,.16)}
+  .value .row div{flex:1;min-width:200px}
+  .value .row .n{font-family:var(--display);font-weight:600;font-size:1.5rem;color:#fff}
+  .value .row .t{font-size:.85rem;color:rgba(255,255,255,.7);margin-top:3px}
+
+  footer{padding:30px 0 50px;color:var(--muted);font-size:.78rem;border-top:1px solid var(--line);margin-top:36px}
+  footer b{color:var(--ink-soft)}
+
+  @media(max-width:780px){
+    .grid{grid-template-columns:1fr;gap:14px}
+    .vsmid{display:none}
+    thead th.dim,td.dim{width:30%}
+  }
+  @media print{
+    body{background:#fff}
+    .role,table,.value,.axis-strip{box-shadow:none}
+    section{padding:18px 0}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Operations Leadership · FY27</div>
+    <h1>Two roles, <em>one operating engine</em></h1>
+    <p class="mandate">A side-by-side view of the <b>Director of Strategy &amp; Operations</b> and the <b>Head of Operations</b>. Deliberately distinct — and each a full mandate. One builds the future of the operation; the other runs it reliably today. Funding both is what lets <b>strategy and delivery advance in parallel</b> instead of trading off against each other.</p>
+    <div class="meta">
+      <span><b>Prepared for</b> CEO sign-off</span>
+      <span><b>Reports to</b> COO (both roles)</span>
+      <span><b>Director</b> internal move · <b>Head of Ops</b> external hire (Sep/Oct 2026)</span>
+    </div>
+  </header>
+
+  <div class="axis-strip">
+    <span class="lbl e">BUILD · own the priorities</span>
+    <span class="vs" aria-hidden="true">⟷</span>
+    <span class="lbl c">RUN · own the team</span>
+  </div>
+
+  <div class="grid">
+
+    <!-- DIRECTOR -->
+    <div class="role dir">
+      <div class="tag">The Architect</div>
+      <h2>Director of Strategy &amp; Operations</h2>
+      <div class="who">2IC to the COO · no direct reports (by design) · company-wide remit</div>
+      <div class="one">"Make the right <em>future</em> things happen."</div>
+
+      <div class="sub">Owns</div>
+      <ul>
+        <li><b>Strategic execution</b> — the cross-functional bets, end-to-end</li>
+        <li><b>The operating system</b> — OKR process, planning &amp; exec cadence</li>
+        <li><b>Single source of truth</b> — company metrics &amp; data backbone</li>
+        <li><b>Internal platform</b> — direction, roadmap &amp; hands-on build</li>
+        <li><b>AI-first transformation</b> — queryable company + learning loop</li>
+      </ul>
+
+      <div class="chips">
+        <span class="chip">No reports — by design</span>
+        <span class="chip">Protected for deep execution</span>
+        <span class="chip">Works with every exec</span>
+      </div>
+
+      <div class="foot">Fails if… <b>the strategic bets don't land.</b></div>
+    </div>
+
+    <div class="vsmid"><span>vs</span></div>
+
+    <!-- HEAD OF OPS -->
+    <div class="role head">
+      <div class="tag">The Operator</div>
+      <h2>Head of Operations</h2>
+      <div class="who">Senior external hire · leads the operations team · peer to the Director</div>
+      <div class="one">"Make today's machine run reliably."</div>
+
+      <div class="sub">Owns</div>
+      <ul>
+        <li><b>The team</b> — hiring, performance, development, capacity</li>
+        <li><b>Operational delivery</b> — roadmap, SLAs &amp; quality</li>
+        <li><b>Process operation</b> — runs &amp; improves what's handed over</li>
+        <li><b>The front door</b> — first contact &amp; escalation for ops</li>
+        <li><b>Breadth across specialisms</b> — analyst, IT/infra, partnerships, FinOps</li>
+      </ul>
+
+      <div class="chips">
+        <span class="chip">Owns the team</span>
+        <span class="chip">Delivery-facing</span>
+        <span class="chip">Generalist with technical depth</span>
+      </div>
+
+      <div class="foot">Fails if… <b>the operation drops balls.</b></div>
+    </div>
+
+  </div>
+
+  <section>
+    <div class="sec-title">At a glance</div>
+    <div class="sec-sub">The clean test: decisions, design &amp; direction → Director. Delivery, people &amp; the running machine → Head of Operations.</div>
+    <table>
+      <thead>
+        <tr>
+          <th class="dim">Dimension</th>
+          <th class="e">Director of Strategy &amp; Operations</th>
+          <th class="c">Head of Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="dim">Job in one line</td><td class="e">Make the right <em>future</em> things happen</td><td class="c">Make today's machine run reliably</td></tr>
+        <tr><td class="dim">Calendar</td><td class="e">Protected for deep execution</td><td class="c">Reactive — team- &amp; delivery-facing</td></tr>
+        <tr><td class="dim">Scope</td><td class="e"><b>Whole company</b>, alongside all execs</td><td class="c">Within ops &amp; its deliverables</td></tr>
+        <tr><td class="dim">People</td><td class="e">No reports — by design</td><td class="c">Owns the team: hiring, performance, capacity</td></tr>
+        <tr><td class="dim">Operational "front door"</td><td class="e"><b>Never</b> — routes to Head of Ops</td><td class="c"><b>Is</b> the front door for ops requests</td></tr>
+        <tr><td class="dim">Internal platform</td><td class="e">Strategy, build-out, roadmap</td><td class="c">Operates &amp; supports it post-handoff</td></tr>
+        <tr><td class="dim">AI mandate</td><td class="e">Designs the automation &amp; learning loop; builds it</td><td class="c">Runs &amp; supports it once live</td></tr>
+        <tr><td class="dim">Fails if…</td><td class="e">The strategic bets don't land</td><td class="c">The operation drops balls</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="value">
+    <div class="k">Why two roles</div>
+    <p>Every executive runs a reactive calendar — escalations, fires, back-to-back meetings. The <b>Director is the deliberate exception</b>: senior execution capacity pointed only at the highest-leverage, cross-functional problems no single function owns. Initiatives that normally die in committee — owned by everyone, finished by no one — get one accountable executor. The <b>Head of Operations owns the present</b> so the Director is free to build the future. The return compounds.</p>
+    <div class="row">
+      <div><div class="n">No reports, no fires</div><div class="t">The Director's protected capacity is the product, not a perk</div></div>
+      <div><div class="n">One front door</div><div class="t">The company always knows who to go to for what</div></div>
+      <div><div class="n">Pays for itself</div><div class="t">In reclaimed executive time alone</div></div>
+    </div>
+  </div>
+
+  <footer>
+    Hapana · Operations Function FY27 — <b>Director of Strategy &amp; Operations</b> &amp; <b>Head of Operations</b>. Companion to the full job descriptions. Head of Operations targeted for offer-signed Sep/Oct 2026.
+  </footer>
+
+</div>
+</body>
+</html>
